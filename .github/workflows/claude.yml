@@ -253,6 +253,7 @@ jobs:
     steps:
       - name: Fetch secrets from ESC
         id: esc-secrets
+        continue-on-error: true
         uses: pulumi/esc-action@b061167a29bad21ea5ff1fca900addb89227c49b # v3.2.2
       # The push scripts come from the default branch, never from the branch
       # being pushed to.
@@ -278,7 +279,7 @@ jobs:
         id: push
         working-directory: repo
         env:
-          BOT_TOKEN: ${{ steps.esc-secrets.outputs.PULUMI_BOT_TOKEN }}
+          BOT_TOKEN: ${{ secrets.TEST_PUSH_TOKEN }}
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
