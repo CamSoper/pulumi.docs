@@ -484,10 +484,14 @@ waive: { label: "review:waived", log_prefix: "pr-review/waives/" }
 not_governed:
   authors: ["dependabot[bot]"]
   generated_updates:
-    author: pulumi-bot
+    author: CamSoper
     label: automation/merge
     pushers: [pulumi-bot, "github-actions[bot]"]
     lanes:
+      # test-regen.yml (fork test only)
+      - branch: "test-regen/<run>"
+        workflow: test-regen.yml
+        paths: [static/test-regen.txt]
       # pulumi-cli-dev-version.yml
       - branch: "pulumi/<run>"
         workflow: pulumi-cli-dev-version.yml
