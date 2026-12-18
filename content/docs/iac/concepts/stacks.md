@@ -27,6 +27,8 @@ aliases:
 Every Pulumi program is deployed to a _stack_. A stack is an isolated, independently [configurable](/docs/iac/concepts/config/)
 instance of a Pulumi program. Stacks are commonly used to denote different phases of development (such as `development`, `staging`, and `production`) or feature branches (such as `feature-x-dev`).
 
+Stack names are case-sensitive, so `Dev` and `dev` are two different stacks.
+
 A project can have as many stacks as you need. By default, Pulumi creates a stack for you when you start a new project using the `pulumi new` command.
 
 ## Create a stack {#create-stack}
