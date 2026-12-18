@@ -32,7 +32,7 @@ jobs:
       issues: read
       pull-requests: read
     if: >-
-      github.event.pull_request.user.login == 'pulumi-bot' &&
+      github.event.pull_request.user.login == 'CamSoper' &&
       ((github.event.action != 'labeled' && github.event.action != 'unlabeled') ||
        github.event.label.name == 'automation/merge')
     outputs:

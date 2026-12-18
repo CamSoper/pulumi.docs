@@ -1,0 +1,27 @@
+name: Test regen (fork test only)
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [test-regen]
+
+permissions:
+  contents: write
+
+jobs:
+  regen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+      - name: Push a generated update
+        run: |
+          branch="test-regen/${GITHUB_RUN_ID}-${GITHUB_RUN_NUMBER}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          date -u +%FT%TZ > static/test-regen.txt
+          git add static/test-regen.txt
+          git commit -m "Test regen"
+          git push origin "$branch"
